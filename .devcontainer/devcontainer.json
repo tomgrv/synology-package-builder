@@ -1,11 +1,11 @@
 {
     "image": "mcr.microsoft.com/devcontainers/base:ubuntu",
     "features": {
-        "ghcr.io/devcontainers/features/docker-in-docker:4": {},
-        "ghcr.io/devcontainers/features/node:2": "lts",
-        "ghcr.io/tomgrv/devcontainer-features/act:11": {},
-        "ghcr.io/tomgrv/devcontainer-features/githooks:11": {},
-        "ghcr.io/tomgrv/devcontainer-features/gitutils:11": {}
+        "ghcr.io/devcontainers/features/docker-in-docker:3": {"moby": false},
+        "ghcr.io/devcontainers/features/node:1": "lts",
+        "ghcr.io/tomgrv/devcontainer-features/act:11.2.0": {},
+        "ghcr.io/tomgrv/devcontainer-features/githooks:11.4.0": {},
+        "ghcr.io/tomgrv/devcontainer-features/gitutils:11.2.0": {}
     },
     "remoteEnv": {},
     "postCreateCommand": ".devcontainer/create.sh",
