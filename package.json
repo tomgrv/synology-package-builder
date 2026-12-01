@@ -1,9 +1,133 @@
 {
+    "name": "synology-package-builder",
     "version": "2.2.5",
+    "private": true,
+    "scripts": {
+        "lint": "npx --yes lint-staged",
+        "prepare": "sh .husky/install.sh || echo 'Husky not installed'",
+        "release": "npx --yes commit-and-tag-version --no-verify --",
+        "test": "echo \"Warning: no test specified\"",
+        "update": "npm-check-updates -i -u",
+        "update-all": "npm run update -ws --root"
+    },
+    "commitlint": {
+        "extends": [
+            "@commitlint/config-conventional",
+            "@commitlint/config-workspace-scopes"
+        ],
+        "rules": {
+            "subject-case": [
+                2,
+                "never",
+                [
+                    "start-case",
+                    "pascal-case",
+                    "upper-case"
+                ]
+            ],
+            "scope-enum": [
+                2,
+                "always",
+                [
+                    "deps",
+                    "release",
+                    "security",
+                    "i18n",
+                    "config",
+                    "add",
+                    "remove",
+                    "breaking",
+                    "modules",
+                    "packages",
+                    "ui-ux",
+                    "api",
+                    "model"
+                ]
+            ]
+        }
+    },
+    "lint-staged": {
+        "!(*schema|package-lock).json": [
+            "json-normalize -c -w -a -i -t 4 -f local -l true"
+        ],
+        "!(templates/**/*|.agents/**|**/package-lock|package-lock).{js,jsx,ts,tsx,md,html,css,vue,yaml,yml,json}": [
+            "npx --yes prettier --write"
+        ],
+        "*.php": [
+            "composer lint"
+        ],
+        "*.{js,jsx,ts,tsx,md,html,css,json,vue, yaml, yml, sh}": [
+            "npx --yes prettier --write"
+        ],
+        "*.{js,jsx,ts,tsx,md,html,css,vue,yaml,yml}": [
+            "npx --yes prettier --write"
+        ],
+        "composer.json": [
+            "composer validate --no-check-all --no-check-lock --no-check-publish"
+        ],
+        "package.json": [
+            "npx --yes sort-package-json",
+            "npm pkg fix"
+        ]
+    },
     "config": {
         "commitizen": {
             "path": "@commitlint/cz-commitlint"
         }
+    },
+    "prettier": {
+        "insertPragma": true,
+        "plugins": [
+            "prettier-plugin-sh"
+        ],
+        "semi": false,
+        "singleQuote": true,
+        "tabWidth": 4,
+        "trailingComma": "es5",
+        "overrides": [
+            {
+                "files": "*.yml",
+                "options": {
+                    "tabWidth": 2,
+                    "useTabs": true
+                }
+            },
+            {
+                "files": "*.yml",
+                "options": {
+                    "tabWidth": 2,
+                    "useTabs": false
+                }
+            },
+            {
+                "files": "*.json",
+                "options": {
+                    "tabWidth": 4,
+                    "useTabs": false
+                }
+            }
+        ]
+    },
+    "overrides": {
+        "uuid": "^11.1.1"
+    },
+    "devDependencies": {
+        "@commitlint/config-workspace-scopes": "^21.3.0",
+        "husky": "*",
+        "npm-check-updates": "*"
+    },
+    "peerDependencies": {
+        "@commitlint/cli": "*",
+        "@commitlint/config-conventional": "*",
+        "@commitlint/core": "*",
+        "@commitlint/cz-commitlint": "*",
+        "commitizen": "*",
+        "git-precommit-checks": "^3",
+        "prettier": "^3",
+        "prettier-plugin-sh": "*"
+    },
+    "optionalDependencies": {
+        "@tomgrv/devcontainer-features-common-utils": ">=5"
     },
     "bump-changelog": {
         "types": [
@@ -94,47 +218,6 @@
             }
         ]
     },
-    "commitlint": {
-        "extends": [
-            "@commitlint/config-conventional",
-            "@commitlint/config-workspace-scopes"
-        ],
-        "rules": {
-            "subject-case": [
-                2,
-                "never",
-                [
-                    "start-case",
-                    "pascal-case",
-                    "upper-case"
-                ]
-            ],
-            "scope-enum": [
-                2,
-                "always",
-                [
-                    "deps",
-                    "release",
-                    "security",
-                    "i18n",
-                    "config",
-                    "add",
-                    "remove",
-                    "breaking",
-                    "modules",
-                    "packages",
-                    "ui-ux",
-                    "api",
-                    "model"
-                ]
-            ]
-        }
-    },
-    "devDependencies": {
-        "@commitlint/config-workspace-scopes": "^21.3.0",
-        "husky": "*",
-        "npm-check-updates": "*"
-    },
     "git-precommit-checks": {
         "rules": [
             {
@@ -149,94 +232,8 @@
             }
         ]
     },
-    "lint-staged": {
-        "!(*schema|package-lock).json": [
-            "json-normalize -c -w -a -i -t 4 -f local -l true"
-        ],
-        "!(templates/**/*|.agents/**|**/package-lock|package-lock).{js,jsx,ts,tsx,md,html,css,vue,yaml,yml,json}": [
-            "npx --yes prettier --write"
-        ],
-        "*.json": [
-            "normalize-json -c -w -a -i -f local -l true",
-            "npx --yes prettier --write"
-        ],
-        "*.php": [
-            "composer lint"
-        ],
-        "*.{js,jsx,ts,tsx,md,html,css,json,vue, yaml, yml, sh}": [
-            "npx --yes prettier --write"
-        ],
-        "*.{js,jsx,ts,tsx,md,html,css,vue,yaml,yml}": [
-            "npx --yes prettier --write"
-        ],
-        "composer.json": [
-            "composer validate --no-check-all --no-check-lock --no-check-publish"
-        ],
-        "package.json": [
-            "npx --yes sort-package-json",
-            "npm pkg fix"
-        ]
-    },
-    "optionalDependencies": {
-        "@tomgrv/devcontainer-features-common-utils": ">=5"
-    },
-    "peerDependencies": {
-        "@commitlint/cli": "*",
-        "@commitlint/config-conventional": "*",
-        "@commitlint/core": "*",
-        "@commitlint/cz-commitlint": "*",
-        "commitizen": "*",
-        "git-precommit-checks": "^3",
-        "prettier": "^3",
-        "prettier-plugin-sh": "*"
-    },
-    "prettier": {
-        "insertPragma": true,
-        "overrides": [
-            {
-                "files": "*.yml",
-                "options": {
-                    "tabWidth": 2,
-                    "useTabs": true
-                }
-            },
-            {
-                "files": "*.yml",
-                "options": {
-                    "tabWidth": 2,
-                    "useTabs": false
-                }
-            },
-            {
-                "files": "*.json",
-                "options": {
-                    "tabWidth": 4,
-                    "useTabs": false
-                }
-            }
-        ],
-        "plugins": [
-            "prettier-plugin-sh"
-        ],
-        "semi": false,
-        "singleQuote": true,
-        "tabWidth": 4,
-        "trailingComma": "es5"
-    },
-    "private": true,
-    "scripts": {
-        "lint": "npx --yes lint-staged",
-        "prepare": "sh .husky/install.sh || echo 'Husky not installed'",
-        "release": "npx --yes commit-and-tag-version --no-verify --",
-        "test": "echo \"Warning: no test specified\"",
-        "update": "npm-check-updates -i -u",
-        "update-all": "npm run update -ws --root"
-    },
     "validate-branch-name": {
         "errorMsg": "Please use a branch name that follows the pattern: (main|develop) or (feature|bugfix|release|hotfix|support|copilot|claude)/<description>.\nUse git push --no-verify to bypass this check if necessary.",
         "pattern": "^(main|develop){1}$|^(feature|bugfix|release|hotfix|support|copilot|claude)/.+$"
-    },
-    "overrides": {
-        "uuid": "^11.1.1"
     }
 }
