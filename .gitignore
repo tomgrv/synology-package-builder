@@ -38,3 +38,9 @@ obj
 /public/js
 ./.gitattributes
 .github/workflows/.secrets
+## Gitversion
+VERSION
+./storage
+## Feature Skills
+.github/skills/feature-*/*.md
+/.mono
